@@ -1,0 +1,129 @@
+{
+  "sample_id": "20260103_105933",
+  "prediction": "Tumor (HCC)",
+  "prediction_class": 1,
+  "confidence": 0.5738735198974609,
+  "probability_tumor": 0.5738735198974609,
+  "probability_nontumor": 0.42612648010253906,
+  "top_genes": [
+    {
+      "Gene": "201853_s_at",
+      "Mean_SHAP": 0.037702329494059
+    },
+    {
+      "Gene": "202272_s_at",
+      "Mean_SHAP": 0.022061564028263
+    },
+    {
+      "Gene": "202489_s_at",
+      "Mean_SHAP": 0.0210543909668922
+    },
+    {
+      "Gene": "213361_at",
+      "Mean_SHAP": 0.0188568138331174
+    },
+    {
+      "Gene": "205047_s_at",
+      "Mean_SHAP": 0.0176492512226104
+    },
+    {
+      "Gene": "213754_s_at",
+      "Mean_SHAP": 0.0130441491007805
+    },
+    {
+      "Gene": "207609_s_at",
+      "Mean_SHAP": 0.008261749356985
+    },
+    {
+      "Gene": "202464_s_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221671_x_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221814_at",
+      "Mean_SHAP": 0.0041810594201087
+    }
+  ],
+  "counterfactual": {
+    "original_prediction": 0.5738735198974609,
+    "counterfactual_prediction": 0.5721075534820557,
+    "target_achieved": false,
+    "iterations": 100,
+    "gene_changes": [
+      {
+        "gene": "213361_at",
+        "original": 5.239,
+        "counterfactual": 5.237402804676516,
+        "change": -0.001597195323483902,
+        "percent_change": -0.030486644846037452
+      },
+      {
+        "gene": "221538_s_at",
+        "original": 4.981,
+        "counterfactual": 4.981712488216322,
+        "change": 0.0007124882163225266,
+        "percent_change": 0.01430411998238359
+      },
+      {
+        "gene": "203324_s_at",
+        "original": 4.374,
+        "counterfactual": 4.373305958748209,
+        "change": -0.0006940412517906225,
+        "percent_change": -0.015867426881358542
+      },
+      {
+        "gene": "221814_at",
+        "original": 5.573,
+        "counterfactual": 5.5736845825287205,
+        "change": 0.0006845825287200569,
+        "percent_change": 0.012283914026916504
+      },
+      {
+        "gene": "202464_s_at",
+        "original": 7.535,
+        "counterfactual": 7.5343330691327175,
+        "change": -0.0006669308672826446,
+        "percent_change": -0.008851106400565953
+      },
+      {
+        "gene": "207609_s_at",
+        "original": 8.37,
+        "counterfactual": 8.370605745311076,
+        "change": 0.0006057453110770439,
+        "percent_change": 0.007237100490765161
+      },
+      {
+        "gene": "202272_s_at",
+        "original": 5.397,
+        "counterfactual": 5.397572969369387,
+        "change": 0.0005729693693865556,
+        "percent_change": 0.010616441900807034
+      },
+      {
+        "gene": "205047_s_at",
+        "original": 4.467,
+        "counterfactual": 4.466431878830819,
+        "change": -0.000568121169180813,
+        "percent_change": -0.012718181535276764
+      },
+      {
+        "gene": "212859_x_at",
+        "original": 12.728,
+        "counterfactual": 12.727445470746195,
+        "change": -0.0005545292538045032,
+        "percent_change": -0.004356766607514954
+      },
+      {
+        "gene": "209116_x_at",
+        "original": 11.534,
+        "counterfactual": 11.53453626112549,
+        "change": 0.0005362611254895455,
+        "percent_change": 0.00464939418666157
+      }
+    ]
+  },
+  "timestamp": "2026-01-03T10:59:33.826325"
+}

@@ -1,0 +1,129 @@
+{
+  "sample_id": "20260103_110058",
+  "prediction": "Non-Tumor (Normal)",
+  "prediction_class": 0,
+  "confidence": 0.511809915304184,
+  "probability_tumor": 0.48819008469581604,
+  "probability_nontumor": 0.511809915304184,
+  "top_genes": [
+    {
+      "Gene": "201853_s_at",
+      "Mean_SHAP": 0.037702329494059
+    },
+    {
+      "Gene": "202272_s_at",
+      "Mean_SHAP": 0.022061564028263
+    },
+    {
+      "Gene": "202489_s_at",
+      "Mean_SHAP": 0.0210543909668922
+    },
+    {
+      "Gene": "213361_at",
+      "Mean_SHAP": 0.0188568138331174
+    },
+    {
+      "Gene": "205047_s_at",
+      "Mean_SHAP": 0.0176492512226104
+    },
+    {
+      "Gene": "213754_s_at",
+      "Mean_SHAP": 0.0130441491007805
+    },
+    {
+      "Gene": "207609_s_at",
+      "Mean_SHAP": 0.008261749356985
+    },
+    {
+      "Gene": "202464_s_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221671_x_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221814_at",
+      "Mean_SHAP": 0.0041810594201087
+    }
+  ],
+  "counterfactual": {
+    "original_prediction": 0.48819008469581604,
+    "counterfactual_prediction": 0.49034398794174194,
+    "target_achieved": false,
+    "iterations": 100,
+    "gene_changes": [
+      {
+        "gene": "205175_s_at",
+        "original": 5.061,
+        "counterfactual": 5.059818250841396,
+        "change": -0.0011817491586043616,
+        "percent_change": -0.023350111808029275
+      },
+      {
+        "gene": "209162_s_at",
+        "original": 4.374,
+        "counterfactual": 4.37479340048569,
+        "change": 0.000793400485690654,
+        "percent_change": 0.018139014304770325
+      },
+      {
+        "gene": "213361_at",
+        "original": 5.608,
+        "counterfactual": 5.608713412205641,
+        "change": 0.0007134122056413617,
+        "percent_change": 0.012721330343105594
+      },
+      {
+        "gene": "202272_s_at",
+        "original": 4.695,
+        "counterfactual": 4.694303744296413,
+        "change": -0.0006962557035876671,
+        "percent_change": -0.014829727445956701
+      },
+      {
+        "gene": "221814_at",
+        "original": 5.041,
+        "counterfactual": 5.0416941360056775,
+        "change": 0.0006941360056771373,
+        "percent_change": 0.013769807690480803
+      },
+      {
+        "gene": "202464_s_at",
+        "original": 5.006,
+        "counterfactual": 5.006682168810727,
+        "change": 0.00068216881072658,
+        "percent_change": 0.013627023785988414
+      },
+      {
+        "gene": "207609_s_at",
+        "original": 9.174,
+        "counterfactual": 9.173521568702675,
+        "change": -0.0004784312973242777,
+        "percent_change": -0.005215078453502046
+      },
+      {
+        "gene": "216389_s_at",
+        "original": 5.501,
+        "counterfactual": 5.500525163761064,
+        "change": -0.0004748362389364047,
+        "percent_change": -0.008631816741254402
+      },
+      {
+        "gene": "201853_s_at",
+        "original": 5.865,
+        "counterfactual": 5.864553634973609,
+        "change": -0.0004463650263915042,
+        "percent_change": -0.007610656886470659
+      },
+      {
+        "gene": "213754_s_at",
+        "original": 6.251,
+        "counterfactual": 6.251444008022896,
+        "change": 0.00044400802289601415,
+        "percent_change": 0.007102991887634204
+      }
+    ]
+  },
+  "timestamp": "2026-01-03T11:00:58.729399"
+}

@@ -1,0 +1,88 @@
+{
+  "sample_id": "20260103_110718",
+  "prediction": "Tumor (HCC)",
+  "prediction_class": 1,
+  "confidence": 0.5341591835021973,
+  "probability_tumor": 0.5341591835021973,
+  "probability_nontumor": 0.46584081649780273,
+  "top_genes": [
+    {
+      "Gene": "201853_s_at",
+      "Mean_SHAP": 0.037702329494059
+    },
+    {
+      "Gene": "202272_s_at",
+      "Mean_SHAP": 0.022061564028263
+    },
+    {
+      "Gene": "202489_s_at",
+      "Mean_SHAP": 0.0210543909668922
+    },
+    {
+      "Gene": "213361_at",
+      "Mean_SHAP": 0.0188568138331174
+    },
+    {
+      "Gene": "205047_s_at",
+      "Mean_SHAP": 0.0176492512226104
+    },
+    {
+      "Gene": "213754_s_at",
+      "Mean_SHAP": 0.0130441491007805
+    },
+    {
+      "Gene": "207609_s_at",
+      "Mean_SHAP": 0.008261749356985
+    },
+    {
+      "Gene": "202464_s_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221671_x_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221814_at",
+      "Mean_SHAP": 0.0041810594201087
+    }
+  ],
+  "counterfactual": {
+    "original_prediction": 0.5341591835021973,
+    "counterfactual_prediction": 0.49997010827064514,
+    "target_achieved": true,
+    "iterations": 98,
+    "gene_changes": [
+      {
+        "gene": "212859_x_at",
+        "gene_index": 82,
+        "original": 12.446000099182129,
+        "counterfactual": 12.426915168762207,
+        "change": -0.019084930419921875,
+        "percent_change": -0.1533418777398765,
+        "abs_change": 0.019084930419921875
+      },
+      {
+        "gene": "221814_at",
+        "gene_index": 6432,
+        "original": 5.638000011444092,
+        "counterfactual": 5.627291202545166,
+        "change": -0.010708808898925781,
+        "percent_change": -0.18993985140696168,
+        "abs_change": 0.010708808898925781
+      },
+      {
+        "gene": "209162_s_at",
+        "gene_index": 4742,
+        "original": 4.059999942779541,
+        "counterfactual": 4.049734115600586,
+        "change": -0.010265827178955078,
+        "percent_change": -0.2528528915718198,
+        "abs_change": 0.010265827178955078
+      }
+    ],
+    "total_genes_changed": 3,
+    "average_change": 0.013353188832600912
+  },
+  "timestamp": "2026-01-03T11:07:18.308640"
+}

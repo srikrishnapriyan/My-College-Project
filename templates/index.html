@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCC Detection System - Quantum-Inspired AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🧬 HCC Detection System</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                <a href="/upload">Upload Sample</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Hepatocellular Carcinoma Detection</h1>
+                <p class="subtitle">Powered by Quantum-Inspired Deep Learning</p>
+                <p class="description">
+                    Advanced AI-driven gene expression analysis for early HCC detection with 
+                    explainable predictions and counterfactual insights.
+                </p>
+                <a href="/upload" class="btn-primary">Analyze Sample</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2>System Performance</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <h3>Model Accuracy</h3>
+                    <p class="stat-value">97.96%</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <h3>ROC-AUC Score</h3>
+                    <p class="stat-value">98.85%</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧬</div>
+                    <h3>Genes Analyzed</h3>
+                    <p class="stat-value">10,000</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <h3>Total Predictions</h3>
+                    <p class="stat-value" id="total-predictions">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚛️</div>
+                    <h3>Quantum-Inspired Architecture</h3>
+                    <p>Novel deep learning model with quantum-motivated encoding and rotation layers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>SHAP Explainability</h3>
+                    <p>Transparent gene importance rankings showing which genes drive predictions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Counterfactual Analysis</h3>
+                    <p>Understand what minimal gene changes would flip the prediction outcome</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Clinical Reports</h3>
+                    <p>Export comprehensive PDF reports with all analysis results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload Gene Expression Data</h3>
+                    <p>Provide CSV file with 10,000 gene expression values</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Quantum-inspired model processes the data in seconds</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive classification with confidence scores and explainability</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Download Report</h3>
+                    <p>Export detailed PDF for clinical documentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 HCC Detection System | Quantum-Inspired Deep Learning for Medical Diagnostics</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('/api/stats')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('total-predictions').textContent = data.total_predictions;
+            })
+            .catch(err => {
+                document.getElementById('total-predictions').textContent = '0';
+            });
+    </script>
+</body>
+</html>

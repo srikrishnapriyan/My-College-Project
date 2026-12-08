@@ -1,0 +1,60 @@
+{
+  "sample_id": "20260103_111017",
+  "prediction": "Tumor (HCC)",
+  "prediction_class": 1,
+  "confidence": 0.5111091136932373,
+  "probability_tumor": 0.5111091136932373,
+  "probability_nontumor": 0.4888908863067627,
+  "top_genes": [
+    {
+      "Gene": "201853_s_at",
+      "Mean_SHAP": 0.037702329494059
+    },
+    {
+      "Gene": "202272_s_at",
+      "Mean_SHAP": 0.022061564028263
+    },
+    {
+      "Gene": "202489_s_at",
+      "Mean_SHAP": 0.0210543909668922
+    },
+    {
+      "Gene": "213361_at",
+      "Mean_SHAP": 0.0188568138331174
+    },
+    {
+      "Gene": "205047_s_at",
+      "Mean_SHAP": 0.0176492512226104
+    },
+    {
+      "Gene": "213754_s_at",
+      "Mean_SHAP": 0.0130441491007805
+    },
+    {
+      "Gene": "207609_s_at",
+      "Mean_SHAP": 0.008261749356985
+    },
+    {
+      "Gene": "202464_s_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221671_x_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221814_at",
+      "Mean_SHAP": 0.0041810594201087
+    }
+  ],
+  "counterfactual": {
+    "original_prediction": 0.5111091136932373,
+    "counterfactual_prediction": 0.4998692572116852,
+    "target_achieved": true,
+    "iterations": 41,
+    "gene_changes": [],
+    "total_genes_changed": 0,
+    "average_change": 0
+  },
+  "timestamp": "2026-01-03T11:10:17.955031"
+}

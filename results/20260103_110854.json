@@ -1,0 +1,178 @@
+{
+  "sample_id": "20260103_110854",
+  "prediction": "Tumor (HCC)",
+  "prediction_class": 1,
+  "confidence": 0.5724076628684998,
+  "probability_tumor": 0.5724076628684998,
+  "probability_nontumor": 0.42759233713150024,
+  "top_genes": [
+    {
+      "Gene": "201853_s_at",
+      "Mean_SHAP": 0.037702329494059
+    },
+    {
+      "Gene": "202272_s_at",
+      "Mean_SHAP": 0.022061564028263
+    },
+    {
+      "Gene": "202489_s_at",
+      "Mean_SHAP": 0.0210543909668922
+    },
+    {
+      "Gene": "213361_at",
+      "Mean_SHAP": 0.0188568138331174
+    },
+    {
+      "Gene": "205047_s_at",
+      "Mean_SHAP": 0.0176492512226104
+    },
+    {
+      "Gene": "213754_s_at",
+      "Mean_SHAP": 0.0130441491007805
+    },
+    {
+      "Gene": "207609_s_at",
+      "Mean_SHAP": 0.008261749356985
+    },
+    {
+      "Gene": "202464_s_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221671_x_at",
+      "Mean_SHAP": 0.0045427007228136
+    },
+    {
+      "Gene": "221814_at",
+      "Mean_SHAP": 0.0041810594201087
+    }
+  ],
+  "counterfactual": {
+    "original_prediction": 0.5724076628684998,
+    "counterfactual_prediction": 0.4997832477092743,
+    "target_achieved": true,
+    "iterations": 195,
+    "gene_changes": [
+      {
+        "gene": "213361_at",
+        "gene_index": 5670,
+        "original": 6.3420000076293945,
+        "counterfactual": 6.297208786010742,
+        "change": -0.044791221618652344,
+        "percent_change": -0.7062633521854877,
+        "abs_change": 0.044791221618652344
+      },
+      {
+        "gene": "202489_s_at",
+        "gene_index": 2813,
+        "original": 3.634999990463257,
+        "counterfactual": 3.6100826263427734,
+        "change": -0.0249173641204834,
+        "percent_change": -0.6854845676571131,
+        "abs_change": 0.0249173641204834
+      },
+      {
+        "gene": "203820_s_at",
+        "gene_index": 297,
+        "original": 3.1549999713897705,
+        "counterfactual": 3.1771154403686523,
+        "change": 0.022115468978881836,
+        "percent_change": 0.7009657565504313,
+        "abs_change": 0.022115468978881836
+      },
+      {
+        "gene": "202272_s_at",
+        "gene_index": 6287,
+        "original": 5.048999786376953,
+        "counterfactual": 5.069314002990723,
+        "change": 0.02031421661376953,
+        "percent_change": 0.40234141051769257,
+        "abs_change": 0.02031421661376953
+      },
+      {
+        "gene": "203324_s_at",
+        "gene_index": 685,
+        "original": 9.11299991607666,
+        "counterfactual": 9.09567928314209,
+        "change": -0.017320632934570312,
+        "percent_change": -0.19006510265171528,
+        "abs_change": 0.017320632934570312
+      },
+      {
+        "gene": "221814_at",
+        "gene_index": 6432,
+        "original": 4.686999797821045,
+        "counterfactual": 4.702462196350098,
+        "change": 0.015462398529052734,
+        "percent_change": 0.32989969477057457,
+        "abs_change": 0.015462398529052734
+      },
+      {
+        "gene": "219690_at",
+        "gene_index": 7161,
+        "original": 4.919000148773193,
+        "counterfactual": 4.903629302978516,
+        "change": -0.015370845794677734,
+        "percent_change": -0.3124790731817484,
+        "abs_change": 0.015370845794677734
+      },
+      {
+        "gene": "212859_x_at",
+        "gene_index": 82,
+        "original": 10.375,
+        "counterfactual": 10.390244483947754,
+        "change": 0.015244483947753906,
+        "percent_change": 0.1469347858801484,
+        "abs_change": 0.015244483947753906
+      },
+      {
+        "gene": "216389_s_at",
+        "gene_index": 3842,
+        "original": 4.769000053405762,
+        "counterfactual": 4.781979560852051,
+        "change": 0.012979507446289062,
+        "percent_change": 0.27216412127017975,
+        "abs_change": 0.012979507446289062
+      },
+      {
+        "gene": "209162_s_at",
+        "gene_index": 4742,
+        "original": 4.515999794006348,
+        "counterfactual": 4.527690887451172,
+        "change": 0.011691093444824219,
+        "percent_change": 0.25888162199407816,
+        "abs_change": 0.011691093444824219
+      },
+      {
+        "gene": "221671_x_at",
+        "gene_index": 66,
+        "original": 8.895999908447266,
+        "counterfactual": 8.906333923339844,
+        "change": 0.010334014892578125,
+        "percent_change": 0.11616473784670234,
+        "abs_change": 0.010334014892578125
+      },
+      {
+        "gene": "209116_x_at",
+        "gene_index": 177,
+        "original": 5.331999778747559,
+        "counterfactual": 5.321764945983887,
+        "change": -0.010234832763671875,
+        "percent_change": -0.1919511123560369,
+        "abs_change": 0.010234832763671875
+      },
+      {
+        "gene": "219777_at",
+        "gene_index": 3843,
+        "original": 5.201000213623047,
+        "counterfactual": 5.211166858673096,
+        "change": 0.010166645050048828,
+        "percent_change": 0.1954748062416911,
+        "abs_change": 0.010166645050048828
+      }
+    ],
+    "total_genes_changed": 13,
+    "average_change": 0.020020723342895508
+  },
+  "timestamp": "2026-01-03T11:08:54.040573"
+}

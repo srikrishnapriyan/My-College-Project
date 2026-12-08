@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - HCC Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🧬 HCC Detection System</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/upload">Upload Sample</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <h1>Analysis Results</h1>
+                <p class="sample-id">Sample ID: {{ result.sample_id }}</p>
+                <p class="timestamp">{{ result.timestamp }}</p>
+            </div>
+
+            {% if result.prediction_class == 1 %}
+            <div class="prediction-card tumor">
+            {% else %}
+            <div class="prediction-card nontumor">
+            {% endif %}
+                <div class="prediction-icon">
+                    {% if result.prediction_class == 1 %}
+                        ⚠️
+                    {% else %}
+                        ✅
+                    {% endif %}
+                </div>
+                <h2>{{ result.prediction }}</h2>
+                <div class="confidence-bar">
+                    <div class="confidence-label">Confidence: {{ "%.2f"|format(result.confidence * 100) }}%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ "%.2f"|format(result.confidence * 100) }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="probability-grid">
+                <div class="prob-card tumor-prob">
+                    <h3>Tumor Probability</h3>
+                    <p class="prob-value">{{ "%.2f"|format(result.probability_tumor * 100) }}%</p>
+                    <div class="mini-bar">
+                        <div class="mini-fill tumor-fill" style="width: {{ "%.2f"|format(result.probability_tumor * 100) }}%"></div>
+                    </div>
+                </div>
+                <div class="prob-card nontumor-prob">
+                    <h3>Non-Tumor Probability</h3>
+                    <p class="prob-value">{{ "%.2f"|format(result.probability_nontumor * 100) }}%</p>
+                    <div class="mini-bar">
+                        <div class="mini-fill nontumor-fill" style="width: {{ "%.2f"|format(result.probability_nontumor * 100) }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="shap">Gene Importance (SHAP)</button>
+                    <button class="tab-btn" data-tab="counterfactual">Counterfactual Analysis</button>
+                </div>
+
+                <div class="tab-content active" id="shap-tab">
+                    <h2>Top 10 Important Genes</h2>
+                    <p class="tab-description">SHAP values show which genes contributed most to this prediction</p>
+                    
+                    <div class="gene-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Gene ID</th>
+                                    <th>SHAP Value</th>
+                                    <th>Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for gene in result.top_genes %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td><strong>{{ gene.Gene }}</strong></td>
+                                    <td>{{ "%.4f"|format(gene.Mean_SHAP) }}</td>
+                                    <td>
+                                        <div class="impact-bar">
+                                            {% set max_shap = result.top_genes[0].Mean_SHAP %}
+                                            {% set width = (gene.Mean_SHAP / max_shap * 100) %}
+                                            <div class="impact-fill" style="width: {{ "%.2f"|format(width) }}%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <canvas id="shap-chart"></canvas>
+                </div>
+
+                <div class="tab-content" id="counterfactual-tab">
+                    <h2>Counterfactual Explanation</h2>
+                    <p class="tab-description">What minimal gene expression changes would flip the prediction?</p>
+
+                    <div class="cf-status">
+                        <p><strong>Target Class:</strong> 
+                            {% if result.prediction_class == 1 %}Non-Tumor{% else %}Tumor{% endif %}
+                        </p>
+                        <p><strong>Target Achieved:</strong> 
+                            {% if result.counterfactual.target_achieved %}
+                            <span class="success">Yes</span>
+                            {% else %}
+                            <span class="warning">No</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Iterations:</strong> {{ result.counterfactual.iterations }}</p>
+                    </div>
+
+                    <h3>Top 10 Gene Changes Needed</h3>
+                    <div class="gene-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Gene ID</th>
+                                    <th>Original</th>
+                                    <th>Required</th>
+                                    <th>Change</th>
+                                    <th>% Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for change in result.counterfactual.gene_changes %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td><strong>{{ change.gene }}</strong></td>
+                                    <td>{{ "%.3f"|format(change.original) }}</td>
+                                    <td>{{ "%.3f"|format(change.counterfactual) }}</td>
+                                    {% if change.change > 0 %}
+                                    <td class="positive">{{ "%+.3f"|format(change.change) }}</td>
+                                    {% else %}
+                                    <td class="negative">{{ "%+.3f"|format(change.change) }}</td>
+                                    {% endif %}
+                                    {% if change.percent_change > 0 %}
+                                    <td class="positive">{{ "%+.1f"|format(change.percent_change) }}%</td>
+                                    {% else %}
+                                    <td class="negative">{{ "%+.1f"|format(change.percent_change) }}%</td>
+                                    {% endif %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <canvas id="cf-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/download_report/{{ result.sample_id }}" class="btn-primary">📄 Download PDF Report</a>
+                <a href="/upload" class="btn-secondary">🔄 Analyze Another Sample</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 HCC Detection System | Quantum-Inspired Deep Learning</p>
+        </div>
+    </footer>
+
+    <script>
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab + '-tab').classList.add('active');
+            });
+        });
+
+        const shapData = JSON.parse('{{ result.top_genes | tojson | safe }}');
+        const shapCtx = document.getElementById('shap-chart').getContext('2d');
+        new Chart(shapCtx, {
+            type: 'bar',
+            data: {
+                labels: shapData.map(g => g.Gene),
+                datasets: [{
+                    label: 'SHAP Value',
+                    data: shapData.map(g => g.Mean_SHAP),
+                    backgroundColor: '#27AE60',
+                    borderColor: '#229954',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Gene Importance (SHAP Values)' }
+                }
+            }
+        });
+
+        const cfData = JSON.parse('{{ result.counterfactual.gene_changes | tojson | safe }}');
+        const cfCtx = document.getElementById('cf-chart').getContext('2d');
+        new Chart(cfCtx, {
+            type: 'bar',
+            data: {
+                labels: cfData.map(c => c.gene),
+                datasets: [{
+                    label: 'Expression Change',
+                    data: cfData.map(c => c.change),
+                    backgroundColor: cfData.map(c => c.change > 0 ? '#27AE60' : '#E67E22'),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Required Gene Expression Changes' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
